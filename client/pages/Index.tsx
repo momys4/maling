@@ -321,7 +321,6 @@ export default function Index() {
             <div className="blueprint-cross cross-one" />
             <div className="blueprint-cross cross-two" />
             <span className="blueprint-label label-a">OPEN SOURCE MINDSET</span>
-            <span className="blueprint-label label-b">NO CIRCLE // 00</span>
             <span className="blueprint-coord">X: 008 / Y: 404</span>
             <div className="blueprint-dots">{Array.from({ length: 25 }).map((_, i) => <i key={i} />)}</div>
           </div>
