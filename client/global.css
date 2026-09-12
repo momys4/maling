@@ -31,7 +31,7 @@
     --ink: #111111;
     --paper: #e6e5dc;
     --acid: #7a1d2c;
-    --acid-shadow: #3d0d16;
+    --acid-shadow: #050505;
     --metal: #a3a49d;
     --line: rgba(17, 17, 17, 0.18);
   }
@@ -359,7 +359,7 @@
   .hero-word-accent {
     color: var(--acid);
     -webkit-text-stroke: 1px var(--acid);
-    text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.95), 3px 4px 0 var(--acid-shadow), 6px 8px 0 #000;
+    text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.98), 3px 4px 0 #050505, 6px 8px 0 #000;
   }
 
   .hero-word-accent::before {
