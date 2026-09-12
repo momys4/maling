@@ -247,8 +247,8 @@ export default function Index() {
               <span className="live-dot" /> COMMUNITY TERMINAL / EST. 2024
             </div>
             <h1 id="hero-title">
-              MALING
-              <span>WEB3</span>
+              <span className="hero-word hero-word-primary" data-word="MALING">MALING</span>
+              <span className="hero-word hero-word-accent" data-word="WEB3">WEB3</span>
             </h1>
             <div className="hero-tagline">
               <span className="tagline-mark">//</span>

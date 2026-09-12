@@ -312,12 +312,58 @@
     color: var(--paper);
     font: 400 clamp(7rem, 17vw, 14.4rem)/0.76 "Bebas Neue", Impact, sans-serif;
     letter-spacing: -0.04em;
+    perspective: 900px;
+    transform-style: preserve-3d;
   }
 
-  .hero-copy h1 span {
+  .hero-word {
+    position: relative;
     display: block;
+    width: fit-content;
+    transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg);
+    transform-style: preserve-3d;
+    animation: hero-word-float 5.2s cubic-bezier(0.42, 0, 0.2, 1) 520ms infinite;
+    will-change: transform;
+  }
+
+  .hero-word::before,
+  .hero-word::after {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    color: transparent;
+    pointer-events: none;
+    content: attr(data-word);
+    -webkit-text-stroke: 1px rgba(230, 229, 220, 0.22);
+    transform: translateZ(-1px);
+  }
+
+  .hero-word::before {
+    color: rgba(61, 13, 22, 0.95);
+    -webkit-text-stroke: 0;
+    transform: translate3d(8px, 10px, -10px);
+  }
+
+  .hero-word::after {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--acid-shadow);
+    transform: translate3d(4px, 5px, -5px);
+  }
+
+  .hero-word-primary {
+    color: var(--paper);
+    text-shadow: 1px 1px 0 rgba(230, 229, 220, 0.45), 2px 2px 0 rgba(230, 229, 220, 0.2), 4px 5px 0 #050505;
+  }
+
+  .hero-word-accent {
     color: var(--acid);
     -webkit-text-stroke: 1px var(--acid);
+    text-shadow: 1px 1px 0 rgba(230, 229, 220, 0.3), 3px 3px 0 var(--acid-shadow), 6px 7px 0 #050505;
+  }
+
+  .hero-word-accent::before {
+    color: var(--acid-shadow);
   }
 
   .hero-tagline {
@@ -1126,6 +1172,13 @@
   100% { opacity: 1; clip-path: inset(0 0 0 0); }
 }
 
+@keyframes hero-word-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg); }
+  25% { transform: translate3d(0, -3px, 8px) rotateX(1.5deg) rotateY(-1.5deg); }
+  50% { transform: translate3d(2px, 0, 14px) rotateX(0deg) rotateY(1.5deg); }
+  75% { transform: translate3d(0, 3px, 8px) rotateX(-1.5deg) rotateY(0deg); }
+}
+
 @keyframes terminal-line {
   from { opacity: 0; transform: translateX(-8px); }
   to { opacity: 1; transform: translateX(0); }
@@ -1164,5 +1217,10 @@
     opacity: 1;
     transform: none;
     clip-path: none;
+  }
+
+  .hero-word {
+    animation: none;
+    transform: none;
   }
 }
