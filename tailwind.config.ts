@@ -58,10 +58,19 @@ export default {
           ring: "hsl(var(--sidebar-ring))",
         },
       },
+      fontFamily: {
+        sans: ["Space Grotesk", "sans-serif"],
+        mono: ["IBM Plex Mono", "monospace"],
+        display: ["Bebas Neue", "Impact", "sans-serif"],
+      },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      boxShadow: {
+        pixel: "4px 4px 0 hsl(var(--foreground))",
+        "pixel-acid": "4px 4px 0 hsl(var(--accent))",
       },
       keyframes: {
         "accordion-down": {
@@ -80,10 +89,15 @@ export default {
             height: "0",
           },
         },
+        "status-pulse": {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0.32" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "status-pulse": "status-pulse 2s ease-in-out infinite",
       },
     },
   },
