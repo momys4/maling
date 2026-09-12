@@ -171,6 +171,7 @@ function ProgressBar({ progress }: { progress: number }) {
 export default function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [dramaButton, setDramaButton] = useState(false);
+  const [consoleTilt, setConsoleTilt] = useState({ x: 2, y: -7 });
 
   useEffect(() => {
     const nodes = document.querySelectorAll<HTMLElement>(".reveal-on-scroll");
@@ -194,6 +195,16 @@ export default function Index() {
     setMenuOpen(false);
     scrollToSection(target);
   };
+
+  const handleConsolePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    setConsoleTilt({ x: 2 - y * 8, y: -7 + x * 10 });
+  };
+
+  const resetConsoleTilt = () => setConsoleTilt({ x: 2, y: -7 });
 
   return (
     <div className="site-shell" id="top">
@@ -262,7 +273,15 @@ export default function Index() {
             </div>
           </div>
 
-          <div className="hero-console terminal-panel boot-sequence">
+          <div
+            className="hero-console terminal-panel boot-sequence"
+            onPointerLeave={resetConsoleTilt}
+            onPointerMove={handleConsolePointerMove}
+            style={{
+              "--tilt-x": `${consoleTilt.x}deg`,
+              "--tilt-y": `${consoleTilt.y}deg`,
+            } as React.CSSProperties}
+          >
             <div className="panel-topline">
               <span>SYS // MW-001</span>
               <span className="panel-dots"><i /><i /><i /></span>

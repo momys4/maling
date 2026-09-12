@@ -417,12 +417,16 @@
   }
 
   .hero-console {
+    --tilt-x: 2deg;
+    --tilt-y: -7deg;
     align-self: center;
     justify-self: end;
     width: min(100%, 430px);
     margin-top: 22px;
-    transform: perspective(1100px) rotateY(-7deg) rotateX(2deg) rotateZ(1.5deg);
+    transform: perspective(1100px) rotateY(var(--tilt-y)) rotateX(var(--tilt-x)) rotateZ(1.5deg) translateZ(12px);
     transform-style: preserve-3d;
+    transition: transform 180ms cubic-bezier(0.2, 0.75, 0.25, 1);
+    will-change: transform;
   }
 
   .terminal-panel {
@@ -526,6 +530,13 @@
     border: 4px solid #343331;
     border-radius: 22px 22px 18px 18px;
     box-shadow: 12px 14px 0 #050505, 18px 21px 0 var(--acid-shadow), inset 0 0 0 2px rgba(230, 229, 220, 0.16), inset -10px 0 0 rgba(0, 0, 0, 0.32);
+    transition: transform 220ms cubic-bezier(0.2, 0.75, 0.25, 1), box-shadow 220ms ease;
+    will-change: transform;
+  }
+
+  .hero-console:hover .phone-frame {
+    transform: rotateY(-17deg) rotateX(7deg) rotateZ(2deg) translateZ(32px);
+    box-shadow: 16px 18px 0 #050505, 24px 28px 0 var(--acid-shadow), inset 0 0 0 2px rgba(230, 229, 220, 0.2), inset -10px 0 0 rgba(0, 0, 0, 0.32);
   }
 
   .phone-frame::before,
@@ -1046,7 +1057,8 @@
     .hero-copy { padding: 80px 0 55px; }
     .hero-copy h1 { margin-left: -3px; font-size: clamp(6rem, 24vw, 11rem); }
     .hero-description { max-width: 510px; }
-    .hero-console { width: min(100%, 450px); margin: 15px auto 0; transform: none; }
+    .hero-console { width: min(100%, 450px); margin: 15px auto 0; transform: none; transition: none; }
+    .hero-console:hover .phone-frame { transform: rotateY(-13deg) rotateX(4deg) rotateZ(2deg) translateZ(20px); }
     .hero-meta { flex-wrap: wrap; gap: 10px 16px; margin-top: 45px; }
     .hero-meta span::before { margin-right: 16px; }
     .hero-stamp { right: 7vw; bottom: 35px; transform: scale(0.75) rotate(-10deg); transform-origin: right bottom; }
@@ -1092,6 +1104,7 @@
     .phone-display { height: 288px; margin-top: 18px; }
     .phone-frame { width: 154px; height: 264px; }
     .hero-console { padding: 6px; }
+    .hero-console:hover .phone-frame { transform: rotateY(-13deg) rotateX(4deg) rotateZ(2deg) translateZ(20px); }
     .console-screen { padding: 14px; }
     .section-heading h2, .operations-section h2, .rules-section h2 { font-size: clamp(3.8rem, 19vw, 6rem); }
     .pillar-grid { grid-template-columns: 1fr; }
@@ -1108,9 +1121,9 @@
 }
 
 @keyframes boot-in {
-  0% { opacity: 0; transform: translateY(12px); clip-path: inset(0 0 100% 0); }
+  0% { opacity: 0; clip-path: inset(0 0 100% 0); }
   70% { opacity: 1; clip-path: inset(0 0 0 0); }
-  100% { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0); }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); }
 }
 
 @keyframes terminal-line {
