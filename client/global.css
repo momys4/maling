@@ -34,6 +34,7 @@
     --acid-shadow: #050505;
     --metal: #a3a49d;
     --line: rgba(17, 17, 17, 0.18);
+    --hand: "Kalam", "Comic Sans MS", "Segoe Print", cursive;
   }
 
   * {
@@ -1074,6 +1075,57 @@
   .rule-item svg { justify-self: end; color: #7a7b74; }
 
   .site-footer { padding-top: 75px; padding-bottom: 28px; color: var(--paper); background: var(--ink); }
+
+  .eyebrow,
+  .mono-text,
+  .hero-description,
+  .hero-meta,
+  .section-label,
+  .section-label span,
+  .body-copy,
+  .signal-line,
+  .pillar-card p,
+  .vision-content p,
+  .vision-signature,
+  .mission-intro,
+  .mission-row p,
+  .no-circle-copy > p,
+  .quote-line,
+  .operations-side p,
+  .operations-bottom,
+  .rules-terminal,
+  .footer-tagline {
+    font-family: var(--hand);
+    letter-spacing: 0.015em;
+  }
+
+  .eyebrow,
+  .section-label,
+  .hero-meta,
+  .signal-line,
+  .vision-signature,
+  .operations-bottom,
+  .rules-terminal {
+    font-weight: 700;
+  }
+
+  .hero-description,
+  .body-copy,
+  .pillar-card p,
+  .vision-content p,
+  .mission-intro,
+  .mission-row p,
+  .no-circle-copy > p,
+  .operations-side p,
+  .footer-tagline {
+    font-weight: 400;
+  }
+
+  .quote-line {
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+
   .footer-main { display: grid; grid-template-columns: 1fr 1.5fr 0.65fr; gap: 8vw; max-width: 1240px; margin: 0 auto; padding-bottom: 85px; }
   .footer-brand { font-size: 20px; }
   .footer-tagline { max-width: 180px; margin: 16px 0 0; color: #8a8b84; font-size: 12px; line-height: 1.5; }
