@@ -22,7 +22,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type IconType = typeof Search;
 
@@ -173,6 +173,24 @@ export default function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [dramaButton, setDramaButton] = useState(false);
 
+  useEffect(() => {
+    const nodes = document.querySelectorAll<HTMLElement>(".reveal-on-scroll");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.12 },
+    );
+
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
+
   const handleNav = (target: string) => {
     setMenuOpen(false);
     scrollToSection(target);
@@ -214,7 +232,7 @@ export default function Index() {
 
       <main>
         <section className="hero-section page-grid" aria-labelledby="hero-title">
-          <div className="hero-copy">
+          <div className="hero-copy boot-sequence">
             <div className="eyebrow boot-text">
               <span className="live-dot" /> COMMUNITY TERMINAL / EST. 2024
             </div>
@@ -245,7 +263,7 @@ export default function Index() {
             </div>
           </div>
 
-          <div className="hero-console terminal-panel">
+          <div className="hero-console terminal-panel boot-sequence">
             <div className="panel-topline">
               <span>SYS // MW-001</span>
               <span className="panel-dots"><i /><i /><i /></span>
@@ -287,7 +305,7 @@ export default function Index() {
           <div className="vertical-note">NOT A SCAM / NOT A SIGNAL GROUP / JUST A COMMUNITY</div>
         </section>
 
-        <section className="intro-section section-pad" id="about" aria-labelledby="about-title">
+        <section className="intro-section section-pad reveal-on-scroll" id="about" aria-labelledby="about-title">
           <div className="content-grid">
             <div className="section-heading">
               <SectionLabel number="01">WHAT IS MALING WEB3?</SectionLabel>
@@ -303,7 +321,7 @@ export default function Index() {
 
           <div className="pillar-grid">
             {pillars.map(({ number, title, copy, icon: Icon }) => (
-              <article className="pillar-card" key={title}>
+              <article className="pillar-card reveal-on-scroll" key={title}>
                 <div className="card-number">{number}</div>
                 <Icon className="pillar-icon" size={24} strokeWidth={1.5} />
                 <h3>{title}</h3>
@@ -314,7 +332,7 @@ export default function Index() {
           </div>
         </section>
 
-        <section className="vision-section section-pad" aria-labelledby="vision-title">
+        <section className="vision-section section-pad reveal-on-scroll" aria-labelledby="vision-title">
           <div className="vision-content">
             <SectionLabel number="02">OUR VISION</SectionLabel>
             <h2 id="vision-title">SATU TEMPAT.<br />BANYAK OTAK.<br /><span>SATU PELUANG.</span></h2>
@@ -323,7 +341,7 @@ export default function Index() {
           </div>
         </section>
 
-        <section className="mission-section section-pad" aria-labelledby="mission-title">
+        <section className="mission-section section-pad reveal-on-scroll" aria-labelledby="mission-title">
           <div className="content-grid mission-header">
             <div className="section-heading">
               <SectionLabel number="03">OUR MISSION</SectionLabel>
@@ -339,7 +357,7 @@ export default function Index() {
               ["04", "RESEARCH FIRST", "Jangan cuma ikut hype. Cari tahu project, ecosystem, dan risikonya."],
               ["05", "BUILD THE CREW", "Bangun komunitas yang saling membantu, bukan cuma tempat numpang info."],
             ].map(([number, title, copy]) => (
-              <article className="mission-row" key={number}>
+              <article className="mission-row reveal-on-scroll" key={number}>
                 <span className="mission-index">{number}</span>
                 <h3>{title}</h3>
                 <p>{copy}</p>
@@ -349,7 +367,7 @@ export default function Index() {
           </div>
         </section>
 
-        <section className="no-circle-section section-pad" aria-labelledby="circle-title">
+        <section className="no-circle-section section-pad reveal-on-scroll" aria-labelledby="circle-title">
           <div className="no-circle-grid">
             <div className="no-circle-copy">
               <SectionLabel number="//">POLICY STATEMENT</SectionLabel>
@@ -369,7 +387,7 @@ export default function Index() {
           </div>
         </section>
 
-        <section className="operations-section section-pad" id="operations" aria-labelledby="operations-title">
+        <section className="operations-section section-pad reveal-on-scroll" id="operations" aria-labelledby="operations-title">
           <div className="operations-top content-grid">
             <div className="section-heading">
               <SectionLabel number="04">THE OPERATIONS</SectionLabel>
@@ -392,7 +410,7 @@ export default function Index() {
           </div>
           <div className="mission-card-grid">
             {missions.map((mission) => (
-              <article className="mission-card" key={mission.id}>
+              <article className="mission-card reveal-on-scroll" key={mission.id}>
                 <div className="mission-card-head mono-text"><span>MISSION #{mission.id}</span><span className="active-status"><i /> {mission.status}</span></div>
                 <div className="mission-card-body">
                   <span className="mission-category">{mission.category}</span>
@@ -408,7 +426,7 @@ export default function Index() {
           <div className="operations-bottom mono-text"><span><LockKeyhole size={14} /> INTEL IS COMMUNITY-SOURCED</span><span>MORE MISSIONS LOADING...</span></div>
         </section>
 
-        <section className="base-section section-pad" id="base" aria-labelledby="base-title">
+        <section className="base-section section-pad reveal-on-scroll" id="base" aria-labelledby="base-title">
           <div className="base-panel">
             <div className="base-panel-grid" />
             <div className="base-content">
@@ -430,7 +448,7 @@ export default function Index() {
           </div>
         </section>
 
-        <section className="rules-section section-pad" id="rules" aria-labelledby="rules-title">
+        <section className="rules-section section-pad reveal-on-scroll" id="rules" aria-labelledby="rules-title">
           <div className="content-grid rules-header">
             <div className="section-heading">
               <SectionLabel number="06">RULES OF THE GAME</SectionLabel>
@@ -444,7 +462,7 @@ export default function Index() {
           </div>
           <div className="rules-grid">
             {rules.map((rule, index) => (
-              <div className="rule-item" key={rule}>
+              <div className="rule-item reveal-on-scroll" key={rule}>
                 <span>{String(index + 1).padStart(2, "0")}</span>
                 <p>{rule}</p>
                 <ShieldCheck size={16} />
@@ -454,7 +472,7 @@ export default function Index() {
         </section>
       </main>
 
-      <footer className="site-footer section-pad">
+      <footer className="site-footer section-pad reveal-on-scroll">
         <div className="footer-main">
           <div>
             <div className="footer-brand">MALING <span>WEB3</span></div>

@@ -82,6 +82,45 @@
     background: var(--paper);
   }
 
+  .boot-sequence {
+    opacity: 0;
+    animation: boot-in 700ms cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+  }
+
+  .hero-copy.boot-sequence { animation-delay: 120ms; }
+  .hero-console.boot-sequence { animation-delay: 260ms; }
+
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 700ms ease, transform 700ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  .reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .pillar-card:nth-child(2),
+  .mission-row:nth-child(2),
+  .mission-card:nth-child(2),
+  .rule-item:nth-child(2) { transition-delay: 80ms; }
+
+  .pillar-card:nth-child(3),
+  .mission-row:nth-child(3),
+  .mission-card:nth-child(3),
+  .rule-item:nth-child(3) { transition-delay: 160ms; }
+
+  .pillar-card:nth-child(4),
+  .mission-row:nth-child(4),
+  .rule-item:nth-child(4) { transition-delay: 240ms; }
+
+  .mission-row:nth-child(5),
+  .rule-item:nth-child(5) { transition-delay: 320ms; }
+
+  .mission-row:nth-child(6),
+  .rule-item:nth-child(6) { transition-delay: 400ms; }
+
   .noise-overlay,
   .scanline-overlay {
     pointer-events: none;
@@ -543,7 +582,15 @@
     font: 10px/1.9 "IBM Plex Mono", monospace;
   }
 
-  .console-log p { margin: 0; }
+  .console-log p {
+    margin: 0;
+    opacity: 0;
+    animation: terminal-line 500ms ease forwards;
+  }
+
+  .console-log p:nth-child(1) { animation-delay: 650ms; }
+  .console-log p:nth-child(2) { animation-delay: 900ms; }
+  .console-log p:nth-child(3) { animation-delay: 1150ms; }
   .console-log p span:first-child { color: var(--acid); }
   .console-log strong { color: var(--paper); }
   .blink-caret { animation: caret-blink 1s steps(1) infinite; }
@@ -564,6 +611,7 @@
   .status-list span { display: inline-flex; align-items: center; gap: 8px; }
   .status-list span svg { color: var(--acid); }
   .status-list b { color: var(--paper); font-weight: 500; }
+  .status-list { animation: console-float 5s ease-in-out 1.2s infinite; }
 
   .hero-stamp {
     position: absolute;
@@ -869,7 +917,19 @@
   .mission-progress-label { display: flex; justify-content: space-between; gap: 10px; margin-top: 28px; color: #7a7b74; font-size: 8px; letter-spacing: 0.04em; }
   .progress-wrap { display: flex; align-items: center; gap: 10px; margin-top: 9px; }
   .progress-blocks { display: flex; flex: 1; gap: 3px; }
-  .progress-blocks span { height: 10px; flex: 1; background: #cacbc2; }
+  .progress-blocks span { height: 10px; flex: 1; background: #cacbc2; transform: scaleX(0); transform-origin: left; transition: transform 620ms steps(8, end); }
+  .mission-card.is-visible .progress-blocks span { transform: scaleX(1); }
+  .mission-card.is-visible .progress-blocks span:nth-child(2) { transition-delay: 50ms; }
+  .mission-card.is-visible .progress-blocks span:nth-child(3) { transition-delay: 100ms; }
+  .mission-card.is-visible .progress-blocks span:nth-child(4) { transition-delay: 150ms; }
+  .mission-card.is-visible .progress-blocks span:nth-child(5) { transition-delay: 200ms; }
+  .mission-card.is-visible .progress-blocks span:nth-child(6) { transition-delay: 250ms; }
+  .mission-card.is-visible .progress-blocks span:nth-child(7) { transition-delay: 300ms; }
+  .mission-card.is-visible .progress-blocks span:nth-child(8) { transition-delay: 350ms; }
+  .mission-card.is-visible .progress-blocks span:nth-child(9) { transition-delay: 400ms; }
+  .mission-card.is-visible .progress-blocks span:nth-child(10) { transition-delay: 450ms; }
+  .mission-card.is-visible .progress-blocks span:nth-child(11) { transition-delay: 500ms; }
+  .mission-card.is-visible .progress-blocks span:nth-child(12) { transition-delay: 550ms; }
   .progress-blocks span.is-filled { background: var(--ink); }
   .progress-value { font: 10px "IBM Plex Mono", monospace; }
   .intel-button { display: flex; align-items: center; gap: 8px; margin-top: 26px; padding: 10px 0; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--ink); font: 700 10px "IBM Plex Mono", monospace; letter-spacing: 0.07em; }
@@ -998,6 +1058,22 @@
   }
 }
 
+@keyframes boot-in {
+  0% { opacity: 0; transform: translateY(12px); clip-path: inset(0 0 100% 0); }
+  70% { opacity: 1; clip-path: inset(0 0 0 0); }
+  100% { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0); }
+}
+
+@keyframes terminal-line {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes console-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
 @keyframes scanline {
   from { transform: translateY(-10px); }
   to { transform: translateY(10px); }
@@ -1022,5 +1098,13 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .reveal-on-scroll,
+  .reveal-on-scroll.is-visible,
+  .boot-sequence {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
   }
 }
