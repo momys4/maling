@@ -4,7 +4,6 @@ import {
   ArrowUpRight,
   ChevronRight,
   CircleDot,
-  Crosshair,
   Eye,
   Gamepad2,
   Lightbulb,
@@ -274,18 +273,19 @@ export default function Index() {
                 <span>OPPORTUNITY MONITOR</span>
                 <span className="console-id">[LIVE]</span>
               </div>
-              <div className="radar-display">
-                <div className="radar-ring ring-one" />
-                <div className="radar-ring ring-two" />
-                <div className="radar-ring ring-three" />
-                <div className="radar-cross horizontal" />
-                <div className="radar-cross vertical" />
-                <span className="radar-sweep" />
-                <span className="radar-blip blip-one" />
-                <span className="radar-blip blip-two" />
-                <span className="radar-center"><Crosshair size={16} /></span>
-                <span className="radar-label label-top">ALPHA</span>
-                <span className="radar-label label-right">SIGNAL_02</span>
+              <div className="phone-display">
+                <div className="phone-frame">
+                  <div className="phone-bezel-label mono-text">MW // DEVICE_3310</div>
+                  <img src="/nokia-3310.jpg" alt="Retro Nokia 3310 mobile phone" />
+                  <div className="phone-glare" />
+                  <div className="phone-hud mono-text">
+                    <span>OPPORTUNITY</span>
+                    <span>FOUND_01</span>
+                  </div>
+                </div>
+                <div className="phone-side-label mono-text">SIGNAL / 01</div>
+                <div className="phone-scanline" />
+                <div className="phone-shadow" />
               </div>
               <div className="console-log">
                 <p><span>&gt;</span> scanning open networks...</p>
