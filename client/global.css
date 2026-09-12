@@ -1160,45 +1160,68 @@
     .main-nav .nav-cta { justify-content: space-between; margin-top: 10px; border: 0; }
     .menu-toggle { display: inline-grid; place-items: center; }
     .hero-section { display: block; min-height: auto; padding-top: 68px; padding-bottom: 92px; }
-    .hero-copy { padding: 80px 0 55px; }
-    .hero-copy h1 { margin-left: -3px; font-size: clamp(6rem, 24vw, 11rem); }
-    .hero-description { max-width: 510px; }
-    .hero-console { width: min(100%, 450px); margin: 15px auto 0; transform: none; transition: none; }
+    .hero-copy { padding: 78px 0 38px; }
+    .hero-copy h1 { margin: 26px 0 24px -2px; font-size: clamp(5.2rem, 22vw, 9rem); line-height: 0.82; }
+    .hero-description { max-width: 510px; font-size: 14px; line-height: 1.65; }
+    .hero-tagline { gap: 10px; margin: 30px 0 20px; font-size: clamp(1rem, 4.7vw, 1.25rem); }
+    .hero-actions { gap: 12px; margin-top: 30px; }
+    .hero-console { width: 100%; margin: 12px auto 0; transform: none; transition: none; }
     .hero-console:hover .phone-frame { transform: rotateY(-13deg) rotateX(4deg) rotateZ(2deg) translateZ(20px); }
-    .hero-meta { flex-wrap: wrap; gap: 10px 16px; margin-top: 45px; }
-    .hero-meta span::before { margin-right: 16px; }
-    .hero-stamp { right: 7vw; bottom: 35px; transform: scale(0.75) rotate(-10deg); transform-origin: right bottom; }
+    .console-screen { padding: 14px; }
+    .phone-display { margin: 20px auto 18px; }
+    .status-list { gap: 8px; padding: 14px 12px 11px; font-size: 9px; }
+    .hero-meta { flex-wrap: wrap; gap: 9px 14px; margin-top: 38px; }
+    .hero-meta span::before { margin-right: 14px; }
+    .hero-stamp { right: 4vw; bottom: 22px; transform: scale(0.65) rotate(-10deg); transform-origin: right bottom; }
     .vertical-note { display: none; }
-    .section-pad { padding-top: 85px; padding-bottom: 85px; }
-    .content-grid, .vision-section, .no-circle-grid { display: block; max-width: calc(100% - 10vw); }
-    .intro-copy { margin-top: 45px; }
-    .pillar-grid { grid-template-columns: repeat(2, 1fr); max-width: calc(100% - 10vw); margin-top: 55px; }
-    .pillar-card { min-height: 235px; }
-    .pillar-icon { margin-top: 30px; }
-    .vision-content { max-width: none; }
-    .vision-content h2, .no-circle-copy h2 { font-size: clamp(4.2rem, 16vw, 8rem); }
-    .mission-intro { margin-top: 35px; }
-    .mission-list { max-width: calc(100% - 10vw); margin-top: 55px; }
-    .mission-row { grid-template-columns: 40px 1fr 20px; gap: 12px; padding: 18px 14px; }
-    .mission-row p { grid-column: 2 / 3; }
-    .mission-row:hover { padding: 18px 20px; }
-    .no-circle-copy > p { margin-top: 28px; }
+    .section-pad { padding-top: 72px; padding-bottom: 72px; }
+    .content-grid, .no-circle-grid { display: block; width: calc(100% - 10vw); max-width: none; margin-left: auto; margin-right: auto; }
+    .vision-section { max-width: none; }
+    .vision-content { width: calc(100% - 10vw); max-width: none; margin-left: auto; margin-right: auto; }
+    .section-label { gap: 8px; margin-bottom: 18px; font-size: 9px; }
+    .section-label-line { width: 25px; }
+    .section-heading h2, .vision-content h2, .no-circle-copy h2, .operations-section h2, .base-content h2, .rules-section h2 { line-height: 0.88; }
+    .intro-copy { margin-top: 38px; }
+    .lead-copy { font-size: 19px; line-height: 1.45; }
+    .body-copy { font-size: 14px; line-height: 1.7; }
+    .signal-line { margin-top: 24px; font-size: 9px; }
+    .pillar-grid { grid-template-columns: repeat(2, 1fr); width: calc(100% - 10vw); max-width: none; margin-top: 42px; }
+    .pillar-card { min-height: 220px; padding: 20px; }
+    .pillar-icon { margin-top: 28px; }
+    .vision-content h2, .no-circle-copy h2 { font-size: clamp(4rem, 16vw, 8rem); }
+    .vision-content p { margin-top: 24px; font-size: 14px; line-height: 1.7; }
+    .vision-signature { flex-wrap: wrap; gap: 6px 10px; margin-top: 28px; font-size: 9px; }
+    .mission-intro { margin-top: 30px; font-size: 14px; line-height: 1.7; }
+    .mission-list { width: calc(100% - 10vw); max-width: none; margin-top: 42px; }
+    .mission-row { grid-template-columns: 30px minmax(0, 1fr) 18px; grid-template-areas: "index title chevron" ". copy ."; column-gap: 10px; row-gap: 9px; align-items: start; min-height: 0; padding: 17px 13px; }
+    .mission-index { grid-area: index; }
+    .mission-row h3 { grid-area: title; line-height: 1.25; }
+    .mission-row p { grid-area: copy; max-width: none; font-size: 12px; line-height: 1.55; }
+    .mission-chevron { grid-area: chevron; margin-top: 1px; }
+    .mission-row:hover { padding: 17px 13px; }
+    .no-circle-copy > p { margin-top: 24px; font-size: 14px; line-height: 1.7; }
+    .quote-line { margin-bottom: 26px; font-size: 11px; }
+    .no-circle-type { margin-top: 62px; padding: 22px 17px; }
+    .no-circle-type > span { font-size: clamp(2rem, 10vw, 5rem); }
+    .type-stamp { right: 0; bottom: -62px; transform: scale(0.85) rotate(9deg); transform-origin: right bottom; }
     .no-circle-type { margin-top: 75px; padding: 24px 18px; }
     .no-circle-type > span { font-size: clamp(2.1rem, 10vw, 5rem); }
     .type-stamp { right: 0; bottom: -70px; }
-    .filter-row { max-width: calc(100% - 10vw); margin-top: 55px; gap: 13px; }
-    .mission-card-grid { grid-template-columns: 1fr; max-width: calc(100% - 10vw); }
-    .operations-bottom { flex-direction: column; max-width: calc(100% - 10vw); }
-    .base-section { padding-top: 10px; }
-    .base-panel { display: block; max-width: calc(100% - 10vw); }
-    .base-content { padding: 42px 27px 48px; }
-    .base-content h2 { font-size: clamp(4.1rem, 15vw, 7rem); }
-    .base-stats { padding: 26px 27px; border-top: 1px solid rgba(230, 229, 220, 0.28); border-left: 0; }
-    .rules-terminal { margin-top: 35px; }
-    .rules-grid { grid-template-columns: 1fr; max-width: calc(100% - 10vw); margin-top: 55px; }
-    .rule-item { min-height: 58px; padding: 0 14px; }
-    .footer-main { grid-template-columns: 1fr; gap: 45px; max-width: calc(100% - 10vw); padding-bottom: 55px; }
-    .footer-bottom { flex-direction: column; gap: 10px; max-width: calc(100% - 10vw); }
+    .filter-row { width: calc(100% - 10vw); max-width: none; margin-top: 42px; gap: 11px; line-height: 1.4; }
+    .mission-card-grid { grid-template-columns: 1fr; width: calc(100% - 10vw); max-width: none; }
+    .mission-card-body { padding: 22px 18px 20px; }
+    .operations-bottom { flex-direction: column; width: calc(100% - 10vw); max-width: none; gap: 10px; }
+    .base-section { padding-top: 0; }
+    .base-panel { display: block; width: calc(100% - 10vw); max-width: none; }
+    .base-content { padding: 38px 22px 42px; }
+    .base-content h2 { font-size: clamp(4rem, 15vw, 7rem); }
+    .base-content p { margin: 24px 0 28px; font-size: 14px; line-height: 1.7; }
+    .base-stats { padding: 22px; border-top: 1px solid rgba(230, 229, 220, 0.28); border-left: 0; }
+    .rules-terminal { margin-top: 28px; font-size: 10px; }
+    .rules-grid { grid-template-columns: 1fr; width: calc(100% - 10vw); max-width: none; margin-top: 42px; }
+    .rule-item { min-height: 58px; padding: 0 13px; }
+    .footer-main { grid-template-columns: 1fr; gap: 38px; width: calc(100% - 10vw); max-width: none; padding-bottom: 50px; }
+    .footer-bottom { flex-direction: column; gap: 10px; width: calc(100% - 10vw); max-width: none; }
   }
 
   @media (max-width: 480px) {
