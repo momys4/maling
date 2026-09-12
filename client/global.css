@@ -749,9 +749,7 @@
 
   .vision-section {
     position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 7vw;
+    display: block;
     overflow: hidden;
     color: var(--paper);
     background: var(--ink);
@@ -761,70 +759,9 @@
   .vision-section .section-label > span:first-child { color: var(--acid); }
   .vision-section .section-label-line { background: var(--acid); }
 
-  .blueprint-art {
-    position: relative;
-    min-height: 500px;
-    margin-left: -3vw;
-    transform: perspective(1000px) rotateY(4deg) rotateX(1deg);
-    transform-style: preserve-3d;
-    border: 1px solid rgba(230, 229, 220, 0.25);
-    background-image: linear-gradient(rgba(230, 229, 220, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(230, 229, 220, 0.08) 1px, transparent 1px);
-    background-size: 35px 35px;
-    box-shadow: 14px 14px 0 var(--acid-shadow), 22px 22px 0 rgba(230, 229, 220, 0.08), inset 0 0 35px rgba(0, 0, 0, 0.28);
-  }
-
-  .blueprint-art::before,
-  .blueprint-art::after {
-    position: absolute;
-    z-index: 2;
-    width: 10px;
-    height: 10px;
-    content: "";
-    border: 1px solid var(--acid);
-    background: var(--ink);
-  }
-
-  .blueprint-art::before { top: 12px; left: 12px; }
-  .blueprint-art::after { right: 12px; bottom: 12px; }
-
-  .blueprint-circle {
-    position: absolute;
-    border: 1px solid rgba(230, 229, 220, 0.55);
-    border-radius: 50%;
-  }
-
-  .circle-large { top: 15%; left: 18%; width: 62%; aspect-ratio: 1; }
-  .circle-small { top: 33%; left: 36%; width: 27%; aspect-ratio: 1; border-color: var(--acid); }
-
-  .blueprint-cross { position: absolute; background: rgba(230, 229, 220, 0.5); }
-  .cross-one { top: 15%; bottom: 15%; left: 49%; width: 1px; }
-  .cross-two { top: 49%; right: 11%; left: 11%; height: 1px; }
-
-  .blueprint-label {
-    position: absolute;
-    color: var(--acid);
-    font: 9px "IBM Plex Mono", monospace;
-    letter-spacing: 0.1em;
-  }
-
-  .label-a { top: 11%; right: 4%; }
-  .blueprint-coord { position: absolute; right: 5%; bottom: 7%; color: #8a8b84; font: 9px "IBM Plex Mono", monospace; }
-
-  .blueprint-dots {
-    position: absolute;
-    top: 28%;
-    right: 25%;
-    display: grid;
-    grid-template-columns: repeat(5, 5px);
-    gap: 7px;
-  }
-
-  .blueprint-dots i { width: 5px; height: 5px; background: var(--acid); }
-
   .vision-content {
-    align-self: center;
-    max-width: 570px;
-    padding-right: 8vw;
+    max-width: 780px;
+    margin: 0 auto;
   }
 
   .vision-content h2 { font-size: clamp(4.5rem, 7.5vw, 8rem); }
@@ -873,8 +810,8 @@
   .no-circle-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 6vw; max-width: 1240px; margin: 0 auto; }
   .no-circle-copy h2 { font-size: clamp(5rem, 9vw, 9rem); }
   .no-circle-copy h2 span { -webkit-text-stroke-color: var(--ink); }
-  .no-circle-copy > p { max-width: 455px; margin: 34px 0 18px; color: #45463f; font-size: 15px; line-height: 1.75; }
-  .quote-line { max-width: 430px; margin-bottom: 32px; color: #55564f; font: italic 12px/1.5 "IBM Plex Mono", monospace; }
+  .no-circle-copy > p { max-width: 455px; margin: 34px 0 18px; color: #fff; font-size: 15px; line-height: 1.75; }
+  .quote-line { max-width: 430px; margin-bottom: 32px; color: #fff; font: italic 12px/1.5 "IBM Plex Mono", monospace; }
 
   .no-circle-type { position: relative; align-self: center; display: flex; flex-direction: column; gap: 3px; padding-left: 2vw; }
   .no-circle-type > span { color: var(--paper); font: 400 clamp(2.25rem, 5.1vw, 5.9rem)/0.93 "Bebas Neue", Impact, sans-serif; letter-spacing: -0.02em; text-shadow: 3px 3px 0 var(--acid-shadow); }
@@ -987,8 +924,7 @@
     .pillar-grid { grid-template-columns: repeat(2, 1fr); max-width: calc(100% - 10vw); margin-top: 55px; }
     .pillar-card { min-height: 235px; }
     .pillar-icon { margin-top: 30px; }
-    .blueprint-art { min-height: 350px; margin: 0 0 58px; }
-    .vision-content { max-width: none; padding: 0; }
+    .vision-content { max-width: none; }
     .vision-content h2, .no-circle-copy h2 { font-size: clamp(4.2rem, 16vw, 8rem); }
     .mission-intro { margin-top: 35px; }
     .mission-list { max-width: calc(100% - 10vw); margin-top: 55px; }

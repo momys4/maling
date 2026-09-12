@@ -315,15 +315,6 @@ export default function Index() {
         </section>
 
         <section className="vision-section section-pad" aria-labelledby="vision-title">
-          <div className="blueprint-art" aria-hidden="true">
-            <div className="blueprint-circle circle-large" />
-            <div className="blueprint-circle circle-small" />
-            <div className="blueprint-cross cross-one" />
-            <div className="blueprint-cross cross-two" />
-            <span className="blueprint-label label-a">OPEN SOURCE MINDSET</span>
-            <span className="blueprint-coord">X: 008 / Y: 404</span>
-            <div className="blueprint-dots">{Array.from({ length: 25 }).map((_, i) => <i key={i} />)}</div>
-          </div>
           <div className="vision-content">
             <SectionLabel number="02">OUR VISION</SectionLabel>
             <h2 id="vision-title">SATU TEMPAT.<br />BANYAK OTAK.<br /><span>SATU PELUANG.</span></h2>
