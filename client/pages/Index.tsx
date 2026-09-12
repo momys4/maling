@@ -1,6 +1,5 @@
 import {
   Activity,
-  ArrowDownRight,
   ArrowUpRight,
   ChevronRight,
   CircleDot,
@@ -208,9 +207,6 @@ export default function Index() {
 
   return (
     <div className="site-shell" id="top">
-      <div className="noise-overlay" />
-      <div className="scanline-overlay" />
-
       <header className="site-header">
         <div className="header-inner">
           <button className="brand-mark" onClick={() => handleNav("top")} type="button">
@@ -284,7 +280,6 @@ export default function Index() {
           >
             <div className="panel-topline">
               <span>SYS // MW-001</span>
-              <span className="panel-dots"><i /><i /><i /></span>
             </div>
             <div className="console-screen">
               <div className="console-header">
@@ -296,15 +291,7 @@ export default function Index() {
                 <div className="phone-frame">
                   <div className="phone-bezel-label mono-text">MW // DEVICE_3310</div>
                   <img src="/nokia-3310.jpg" alt="Retro Nokia 3310 mobile phone" />
-                  <div className="phone-glare" />
-                  <div className="phone-hud mono-text">
-                    <span>OPPORTUNITY</span>
-                    <span>FOUND_01</span>
-                  </div>
                 </div>
-                <div className="phone-side-label mono-text">SIGNAL / 01</div>
-                <div className="phone-scanline" />
-                <div className="phone-shadow" />
               </div>
               <div className="console-log">
                 <p><span>&gt;</span> scanning open networks...</p>
@@ -320,8 +307,6 @@ export default function Index() {
             </div>
           </div>
 
-          <div className="hero-stamp"><span>OPPORTUNITY<br />HUNTERS<br /><b>ONLY</b></span></div>
-          <div className="vertical-note">NOT A SCAM / NOT A SIGNAL GROUP / JUST A COMMUNITY</div>
         </section>
 
         <section className="intro-section section-pad reveal-on-scroll" id="about" aria-labelledby="about-title">
@@ -345,7 +330,6 @@ export default function Index() {
                 <Icon className="pillar-icon" size={24} strokeWidth={1.5} />
                 <h3>{title}</h3>
                 <p>{copy}</p>
-                <div className="card-arrow"><ArrowDownRight size={17} /></div>
               </article>
             ))}
           </div>
@@ -401,7 +385,6 @@ export default function Index() {
               <span>GAK ADA SIRKEL.</span>
               <span>GAK ADA ANAK EMAS.</span>
               <span>GAK ADA INFO KHUSUS BUAT ORANG DALAM.</span>
-              <div className="type-stamp">EQUAL<br />ACCESS<br /><b>FOR ALL</b></div>
             </div>
           </div>
         </section>
